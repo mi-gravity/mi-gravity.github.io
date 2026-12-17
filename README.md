@@ -1,6 +1,6 @@
 # mi gravity website
 
-The website of mi gravity, a game for iPhone and iPad: <https://mi-gravity.github.io/>
+The website of mi gravity, a game for iPhone, iPad and Mac: <https://mi-gravity.github.io/>
 
 | Page | English | 日本語 |
 |---|---|---|

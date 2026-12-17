@@ -24,15 +24,25 @@ a { color: inherit; }
 .tagline { font-size: 1.1rem; }
 .soon, .button { display: inline-block; padding: .55rem 1.4rem; background: var(--navy); border: 1px solid rgb(255 255 255 / .35); border-radius: .25rem; }
 .button { text-decoration: none; text-shadow: none; }
+/* Apple's badges are never altered: the height is theirs to scale (40 px at least), with a quarter of it clear around. */
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.2rem 0 .5rem; }
+.badges a { display: block; line-height: 0; }
+.badges img { height: 3rem; width: auto; display: block; }
 
-/* A few mi drifting down, behind the words. */
+/* A few mi falling as in the game: they speed up under gravity, and when one reaches the bottom it fades out where it
+   lies (the game's quarter of a second), then a new one appears at the top. */
 .falling { position: absolute; inset: 0; pointer-events: none; }
-.mi { position: absolute; width: clamp(2.6rem, 8vw, 4.2rem); animation: fall 16s linear infinite; }
-.mi-red { left: 10%; animation-delay: -2s; }
-.mi-green { left: 30%; animation-delay: -11s; animation-duration: 19s; }
-.mi-blue { left: 66%; animation-delay: -7s; animation-duration: 14s; }
-.mi-gold { left: 84%; animation-delay: -13s; animation-duration: 21s; }
-@keyframes fall { from { top: -12%; } to { top: 108%; } }
+.mi { --mi: clamp(2.6rem, 8vw, 4.2rem); position: absolute; width: var(--mi); top: -15%;
+  animation: fall var(--time) var(--delay) infinite, vanish var(--time) var(--delay) infinite; }
+.mi-red { left: 10%; --time: 9s; --delay: -2s; }
+.mi-green { left: 30%; --time: 11s; --delay: -6s; }
+.mi-blue { left: 66%; --time: 8s; --delay: -4s; }
+.mi-gold { left: 84%; --time: 12s; --delay: -9s; }
+@keyframes fall {
+  0% { top: -15%; animation-timing-function: cubic-bezier(.55, .085, .68, .53); }
+  98.5%, 100% { top: calc(100% - var(--mi)); }
+}
+@keyframes vanish { 0%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .mi { animation: none; }
   .mi-red { top: 16%; } .mi-green { top: 62%; } .mi-blue { top: 12%; } .mi-gold { top: 55%; }
@@ -49,7 +59,10 @@ main { width: min(46rem, 100% - 2rem); margin: 1.5rem auto; flex: 1; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1.5rem; }
 .shots figure { margin: 0; color: #fff; text-align: center; font-size: .85rem; }
 .shots img { width: 100%; height: auto; display: block; border-radius: .9rem; margin-bottom: .4rem; }
-@media (max-width: 34rem) { .shots { grid-template-columns: 1fr; width: 70%; margin-inline: auto; } }
+/* The Mac pictures are wide, so two across. */
+.mac-shots { grid-template-columns: repeat(2, 1fr); }
+.mac-shots img { border-radius: .5rem; }
+@media (max-width: 34rem) { .shots { grid-template-columns: 1fr; width: 70%; margin-inline: auto; } .mac-shots { width: 100%; } }
 
 footer { padding: 1.2rem; text-align: center; color: #fff; font-size: .85rem; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; }
