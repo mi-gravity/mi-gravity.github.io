@@ -29,24 +29,13 @@ a { color: inherit; }
 .badges a { display: block; line-height: 0; }
 .badges img { height: 3rem; width: auto; display: block; }
 
-/* A few mi falling as in the game: they speed up under gravity, and when one reaches the bottom it fades out where it
-   lies (the game's quarter of a second), then a new one appears at the top. */
-.falling { position: absolute; inset: 0; pointer-events: none; }
-.mi { --mi: clamp(2.6rem, 8vw, 4.2rem); position: absolute; width: var(--mi); top: -15%;
-  animation: fall var(--time) var(--delay) infinite, vanish var(--time) var(--delay) infinite; }
-.mi-red { left: 10%; --time: 9s; --delay: -2s; }
-.mi-green { left: 30%; --time: 11s; --delay: -6s; }
-.mi-blue { left: 66%; --time: 8s; --delay: -4s; }
-.mi-gold { left: 84%; --time: 12s; --delay: -9s; }
-@keyframes fall {
-  0% { top: -15%; animation-timing-function: cubic-bezier(.55, .085, .68, .53); }
-  98.5%, 100% { top: calc(100% - var(--mi)); }
-}
-@keyframes vanish { 0%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .mi { animation: none; }
-  .mi-red { top: 16%; } .mi-green { top: 62%; } .mi-blue { top: 12%; } .mi-gold { top: 55%; }
-}
+/* A few mi falling, moved by static/fall.js as the game moves them. Without the script, or for those who prefer reduced
+   motion, they rest where they are here. */
+.falling { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.mi { --mi: clamp(2.6rem, 8vw, 4.2rem); position: absolute; width: var(--mi); will-change: transform; }
+.mi img { display: block; width: 100%; height: auto; }
+.mi-red { left: 10%; top: 16%; } .mi-green { left: 30%; top: 62%; } .mi-blue { left: 66%; top: 12%; } .mi-gold { left: 84%; top: 55%; }
+.spark { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; }
 
 main { width: min(46rem, 100% - 2rem); margin: 1.5rem auto; flex: 1; }
 .card { background: var(--panel); border-radius: .4rem; padding: 1.4rem 1.5rem; }
