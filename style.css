@@ -45,6 +45,20 @@ main { width: min(46rem, 100% - 2rem); margin: 1.5rem auto; flex: 1; }
 .card > :first-child { margin-top: 0; }
 .card > :last-child { margin-bottom: 0; }
 
+/* The trailer: a picture with a play button until it is pressed, then YouTube's player in its place. */
+.trailer { margin-top: 1.5rem; color: #fff; }
+.trailer-link, .trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .5rem; }
+.trailer-link { position: relative; overflow: hidden; text-decoration: none; background: #0b2a63; }
+.trailer-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play { position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; border-radius: 50%;
+  background: rgb(23 34 61 / .85); border: 2px solid rgb(255 255 255 / .85); }
+.play::after { content: ""; position: absolute; left: 1.7rem; top: 1.25rem; border-style: solid; border-width: .95rem 0 .95rem 1.5rem;
+  border-color: transparent transparent transparent #fff; }
+.trailer-link:hover .play, .trailer-link:focus-visible .play { background: var(--navy); }
+.trailer-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.trailer-text { position: absolute; left: 0; right: 0; bottom: .7rem; text-align: center; font-size: .9rem; text-shadow: 0 1px 8px rgb(0 0 0 / .7); }
+.trailer-note { margin: .5rem 0 0; font-size: .8rem; text-align: center; }
+
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1.5rem; }
 .shots figure { margin: 0; color: #fff; text-align: center; font-size: .85rem; }
 .shots img { width: 100%; height: auto; display: block; border-radius: .9rem; margin-bottom: .4rem; }
